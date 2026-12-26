@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncGenerator, Generator
 from contextlib import asynccontextmanager, contextmanager
 from contextvars import ContextVar
 
@@ -32,7 +32,7 @@ def is_db_dry_run() -> bool:
 
 
 @contextmanager
-def db_dry_run(enabled: bool = True) -> Iterator[None]:
+def db_dry_run(enabled: bool = True) -> Generator[None]:
     """Enable/disable DB dry-run within the current context.
 
     When enabled, `get_db()` yields a write-blocking proxy (reads still hit MongoDB).
@@ -86,7 +86,7 @@ def close_motor_client(loop: asyncio.AbstractEventLoop | None = None) -> None:
         logger.info(f"Closed MongoDB client for loop {loop_id}")
 
 
-async def get_db() -> AsyncIterator[AgnosticDatabase]:
+async def get_db() -> AsyncGenerator[AgnosticDatabase]:
     """FastAPI dependency — yields a database session for the current event loop."""
     client = get_motor_client()
     db = client[DATABASE_NAME]
@@ -97,7 +97,7 @@ async def get_db() -> AsyncIterator[AgnosticDatabase]:
 
 
 @asynccontextmanager
-async def db_session() -> AsyncIterator[AgnosticDatabase]:
+async def db_session() -> AsyncGenerator[AgnosticDatabase]:
     """Context manager for scripts and background tasks.
 
     Usage:

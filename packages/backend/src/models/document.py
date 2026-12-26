@@ -971,7 +971,7 @@ def coerce_doc_type_from_classifier(raw: str | None) -> DocType:
     """
     key = (raw or "other").strip()
     if key in _VALID_DOC_TYPE_VALUES:
-        return key  # ty: ignore[invalid-return-type]
+        return key  # ty: ignore[invalid-explicit-return]
     return "other"
 
 

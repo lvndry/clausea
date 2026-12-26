@@ -48,8 +48,8 @@ def _parse_optional_args(argv: list[str]) -> tuple[int, str | None, str | None]:
     return browser_concurrency, write_path, compare_path
 
 
-def _policy_page_details(results: list[CrawlResult]) -> list[dict[str, object]]:
-    details: list[dict[str, object]] = []
+def _policy_page_details(results: list[CrawlResult]) -> list[dict[str, Any]]:
+    details: list[dict[str, Any]] = []
     for result in results:
         if not result.success:
             continue

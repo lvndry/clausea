@@ -34,15 +34,19 @@ export default function OnboardingPage() {
   const [role, setRole] = useState("");
   const [useCase, setUseCase] = useState("");
   const [goal, setGoal] = useState("");
+  const [prefilledUserId, setPrefilledUserId] = useState<string | null>(null);
+
+  if (user && user.id !== prefilledUserId) {
+    setPrefilledUserId(user.id);
+    setFirstName(user.firstName || "");
+    setLastName(user.lastName || "");
+    setEmail(user.primaryEmailAddress?.emailAddress || "");
+  }
 
   useEffect(() => {
     trackUserJourney.onboardingStarted();
 
     if (user) {
-      setFirstName(user.firstName || "");
-      setLastName(user.lastName || "");
-      setEmail(user.primaryEmailAddress?.emailAddress || "");
-
       posthog.identify(user.id, {
         email: user.primaryEmailAddress?.emailAddress,
         first_name: user.firstName,

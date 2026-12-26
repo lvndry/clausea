@@ -116,7 +116,7 @@ def _merge_product_ids(
     *,
     canonical_product_id: str | None,
     linked_product_ids: list[str] | None,
-    extra_product_ids: list[str] | None = None,
+    extra_product_ids: list[str | None] | None = None,
 ) -> list[str]:
     merged: list[str] = []
     for candidate in [
@@ -542,7 +542,7 @@ class DocumentRepository(BaseRepository):
                 document_dict.get(field) is None for field in guarded_fields
             )
             if needs_guard:
-                if not incoming_markdown and (existing.get("markdown") or ""):
+                if not incoming_markdown and existing.get("markdown"):
                     document_dict.pop("markdown", None)
                     logger.warning(
                         "DocumentRepository.update refused to overwrite non-empty "

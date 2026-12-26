@@ -21,7 +21,6 @@ export function useUserData() {
 
   useEffect(() => {
     if (!isLoaded || !user) {
-      setLoading(false);
       return;
     }
 
@@ -52,7 +51,7 @@ export function useUserData() {
 
   return {
     userData,
-    loading,
+    loading: Boolean(user) && loading,
     error,
     isLoaded,
     isSignedIn: !!user,

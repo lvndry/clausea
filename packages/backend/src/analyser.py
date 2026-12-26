@@ -838,7 +838,7 @@ def _ensure_required_scores(parsed: DocumentAnalysis) -> DocumentAnalysis:
     cleaned: dict[str, DocumentAnalysisScores] = {}
     for score_name, score_obj in parsed.scores.items():
         justification = (score_obj.justification or "").strip()
-        if score_obj.grade and justification:
+        if justification:
             cleaned[score_name] = score_obj
 
     parsed.scores = cleaned

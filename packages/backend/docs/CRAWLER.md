@@ -93,7 +93,7 @@ Runs only when `_should_fallback_crawl(documents_found_so_far)` is true (`src/pi
 
 ```python
 def _should_fallback_crawl(self, documents):
-    if len(documents) < self.min_docs_before_fallback:   # default 2
+    if len(documents) < self.min_docs_before_fallback:  # default 2
         return True
     doc_types = {doc.doc_type for doc in documents}
     return not all(req in doc_types for req in self.required_doc_types)

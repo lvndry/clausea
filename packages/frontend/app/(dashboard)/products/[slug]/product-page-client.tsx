@@ -178,15 +178,11 @@ export default function CompanyPage({
   useEffect(() => {
     // SSR pre-loaded the overview shell — evidence loads in a separate effect.
     if (initialProduct && initialOverview) {
-      setLoading(false);
       return;
     }
 
     // Thin evidence: overview endpoint returns 424 by design — do not fetch it.
     if (initialProduct && productHasThinEvidence(initialProduct)) {
-      setThinEvidence(true);
-      setData(null);
-      setLoading(false);
       return;
     }
 
@@ -1046,6 +1042,7 @@ export default function CompanyPage({
                       Analysis Pipeline Status
                     </div>
                     <PipelineProgress
+                      key={activeJobId}
                       jobId={activeJobId}
                       onThinEvidence={handlePipelineThinEvidence}
                     />

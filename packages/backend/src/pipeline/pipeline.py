@@ -735,7 +735,7 @@ class PolicyDocumentPipeline:
         if len(documents) < self.min_docs_before_fallback:
             return True
         if self.required_doc_types:
-            found_types = {d.doc_type for d in documents if d.doc_type}
+            found_types = {document.doc_type for document in documents}
             missing = set(self.required_doc_types) - found_types
             if missing:
                 logger_discovery.info(f"🔍 Fallback needed — missing required types: {missing}")

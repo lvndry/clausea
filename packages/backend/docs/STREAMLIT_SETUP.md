@@ -143,6 +143,7 @@ PRODUCTION_MONGO_URI = "mongodb+srv://prod-username:prod-password@prod-cluster.m
 # src/dashboard/components/example.py
 import streamlit as st
 
+
 def show_example():
     import os
 

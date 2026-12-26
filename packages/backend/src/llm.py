@@ -6,7 +6,7 @@ import os
 import random
 import time
 from collections.abc import Awaitable, Callable
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from src.core.config import config
 from src.core.logging import get_logger
@@ -385,7 +385,7 @@ async def acompletion_with_fallback(
     try:
         result = await _completion_with_fallback_impl(
             messages=messages,
-            completion_fn=acompletion,
+            completion_fn=cast("Callable[..., Awaitable[ModelResponse]]", acompletion),
             model_priority=model_priority,
             validator=validator,
             heartbeat_callback=heartbeat_callback,
