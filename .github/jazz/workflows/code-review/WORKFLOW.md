@@ -47,7 +47,7 @@ Clausea AI is a policy document intelligence platform. It analyzes privacy polic
 
 Review with this stack and domain in mind:
 
-- **Backend** (`packages/backend/`): Python 3.11+, FastAPI, MongoDB (motor async driver), LiteLLM, pdfplumber, python-docx, structlog.
+- **Backend** (`packages/backend/`): Python 3.15+, FastAPI, MongoDB (motor async driver), LiteLLM, pdfplumber, python-docx, structlog.
 - **Frontend** (`packages/frontend/`): TypeScript 6.x, Next.js 16, React 19, Tailwind CSS v4 (`@theme` tokens in `globals.css`), GSAP, Clerk, PostHog, Radix UI + CVA.
 - **Extension** (`packages/extension/`): TypeScript, React 18, WXT, Tailwind CSS v3 (Chrome + Firefox).
 - **Async everywhere**: backend uses async/await via FastAPI/motor; flag blocking synchronous I/O in async paths.

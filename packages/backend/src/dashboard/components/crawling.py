@@ -100,23 +100,7 @@ def run_crawl_async(product: Product, stop_event: Event | None = None):
 
             async def runner():
                 pipeline = PolicyDocumentPipeline()
-
-                monitor_task: asyncio.Task | None = None
-                if stop_event is not None:
-
-                    async def monitor_stop_signal() -> None:
-                        while not stop_event.is_set():
-                            await asyncio.sleep(0.2)
-
-                try:
-                    return await pipeline.run([product])
-                finally:
-                    if monitor_task:
-                        monitor_task.cancel()
-                        try:
-                            await monitor_task
-                        except asyncio.CancelledError:
-                            pass
+                return await pipeline.run([product])
 
             try:
                 return loop.run_until_complete(runner())

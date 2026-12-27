@@ -6,8 +6,8 @@ Thank you for your interest in contributing to Clausea! We're building the defin
 
 ### Prerequisites
 
-- **Python 3.11+** with [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- **Node.js 18+** with [bun](https://bun.sh/)
+- **Python 3.15+** with [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- **Node.js 26+** with [bun](https://bun.sh/)
 - **Git** for version control
 - **MongoDB** (local or cloud) for development
 
@@ -109,7 +109,7 @@ Before submitting your PR, ensure:
 
 **Backend (Python/FastAPI):**
 
-- Python 3.11+ with type hints
+- Python 3.15+ with type hints
 - FastAPI for API development
 - Ruff for linting and formatting
 

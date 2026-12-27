@@ -907,7 +907,7 @@ class PipelineService:
                             force_reanalyze=job.force_reanalyze,
                             heartbeat_callback=_on_synthesise_heartbeat,
                         )
-                    except (asyncio.CancelledError, _PipelineStalled):
+                    except asyncio.CancelledError, _PipelineStalled:
                         raise
                     except Exception as synth_exc:
                         job.status = "analysis_failed"
@@ -1075,7 +1075,7 @@ class PipelineService:
                             on_progress=_on_overview_progress,
                             job_id=job.id,
                         )
-                    except (asyncio.CancelledError, _PipelineStalled):
+                    except asyncio.CancelledError, _PipelineStalled:
                         raise
                     except ThinEvidenceSkipped as thin_exc:
                         await self._finish_thin_evidence(

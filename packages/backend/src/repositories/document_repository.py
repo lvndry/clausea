@@ -78,7 +78,7 @@ def _normalize_document_record(document: dict[str, Any]) -> dict[str, Any]:
                 parsed = json.loads(summary)
                 if isinstance(parsed, dict) and "summary" in parsed:
                     analysis["summary"] = str(parsed["summary"]).strip()
-            except (json.JSONDecodeError, TypeError):
+            except json.JSONDecodeError, TypeError:
                 # If parsing fails or the string was truncated, we'll leave it
                 # as is. The frontend will render whatever string is present.
                 pass
@@ -116,7 +116,7 @@ def _merge_product_ids(
     *,
     canonical_product_id: str | None,
     linked_product_ids: list[str] | None,
-    extra_product_ids: list[str] | None = None,
+    extra_product_ids: list[str | None] | None = None,
 ) -> list[str]:
     merged: list[str] = []
     for candidate in [
@@ -542,7 +542,7 @@ class DocumentRepository(BaseRepository):
                 document_dict.get(field) is None for field in guarded_fields
             )
             if needs_guard:
-                if not incoming_markdown and (existing.get("markdown") or ""):
+                if not incoming_markdown and existing.get("markdown"):
                     document_dict.pop("markdown", None)
                     logger.warning(
                         "DocumentRepository.update refused to overwrite non-empty "

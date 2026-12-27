@@ -40,7 +40,7 @@ def coerce_grade(value: object, *, default: GradeLetter = "C") -> GradeLetter:
         return default
     candidate = value.strip().upper()[:1]
     if candidate in _VALID_GRADES:
-        return candidate  # ty: ignore[invalid-return-type]
+        return candidate  # ty: ignore[invalid-explicit-return]
     return default
 
 

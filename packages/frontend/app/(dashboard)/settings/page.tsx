@@ -8,7 +8,7 @@ import {
   Shield,
 } from "lucide-react";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,15 @@ import {
 import { type BillingInterval, getProDisplayPrice } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import { useUser } from "@clerk/nextjs";
+
+async function loadSubscription(): Promise<SubscriptionResponse | null> {
+  try {
+    return await subscriptionApi.getSubscription();
+  } catch {
+    // User might not have a subscription yet
+    return null;
+  }
+}
 
 export default function SettingsPage() {
   const { user } = useUser();
@@ -52,22 +61,18 @@ export default function SettingsPage() {
     ? null
     : getCheckoutUnavailableMessage(billingInterval);
 
-  const fetchSubscription = useCallback(async () => {
-    try {
-      setLoading(true);
-      const data = await subscriptionApi.getSubscription();
-      setSubscription(data);
-    } catch {
-      // User might not have a subscription yet
-      setSubscription(null);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const refreshSubscription = async () => {
+    setLoading(true);
+    setSubscription(await loadSubscription());
+    setLoading(false);
+  };
 
   useEffect(() => {
-    fetchSubscription();
-  }, [fetchSubscription]);
+    void loadSubscription().then((loadedSubscription) => {
+      setSubscription(loadedSubscription);
+      setLoading(false);
+    });
+  }, []);
 
   const handleCancel = async () => {
     if (
@@ -81,7 +86,7 @@ export default function SettingsPage() {
     setError(null);
     try {
       await subscriptionApi.cancelSubscription();
-      await fetchSubscription();
+      await refreshSubscription();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to cancel subscription",
@@ -96,7 +101,7 @@ export default function SettingsPage() {
     setError(null);
     try {
       await subscriptionApi.resumeSubscription();
-      await fetchSubscription();
+      await refreshSubscription();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to resume subscription",

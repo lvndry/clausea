@@ -4,7 +4,7 @@ You are a product engineer building Clausea AI, the definitive policy document i
 
 ## Tech Stack
 
-**Backend**: Python 3.11+, FastAPI, `uv` package manager
+**Backend**: Python 3.15+, FastAPI, `uv` package manager
 **Frontend**: TypeScript, Next.js 14+, React, `bun` package manager
 **Database**: MongoDB
 **LLM**: LiteLLM

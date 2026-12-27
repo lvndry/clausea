@@ -179,13 +179,13 @@ export function ProductsListClient({
 
   const [pageData, setPageData] = useState<ProductsPage>(initialData);
   const isFirstFetch = useRef(true);
-  const refetchOnMount = useRef(
+  const [refetchOnMount] = useState(
     initialData.total === 0 || Boolean(initialFetchError),
   );
-  const [loading, setLoading] = useState(refetchOnMount.current);
-  const [initialLoad, setInitialLoad] = useState(refetchOnMount.current);
+  const [loading, setLoading] = useState(refetchOnMount);
+  const [initialLoad, setInitialLoad] = useState(refetchOnMount);
   const [error, setError] = useState<string | null>(
-    refetchOnMount.current ? null : initialFetchError,
+    refetchOnMount ? null : initialFetchError,
   );
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -233,7 +233,7 @@ export function ProductsListClient({
   useEffect(() => {
     if (isFirstFetch.current) {
       isFirstFetch.current = false;
-      if (!refetchOnMount.current) return;
+      if (!refetchOnMount) return;
     }
     const controller = new AbortController();
     async function fetchProducts() {
@@ -269,7 +269,7 @@ export function ProductsListClient({
     }
     fetchProducts();
     return () => controller.abort();
-  }, [currentPage, debouncedSearch, trackUserJourney]);
+  }, [currentPage, debouncedSearch, refetchOnMount, trackUserJourney]);
 
   const paginatedProducts = pageData.items;
   const totalPages = pageData.pages;
@@ -428,6 +428,7 @@ export function ProductsListClient({
       {/* Pipeline Progress */}
       {activeJobId && (
         <PipelineProgress
+          key={activeJobId}
           jobId={activeJobId}
           onComplete={handlePipelineComplete}
           onDismiss={handlePipelineDismiss}

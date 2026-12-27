@@ -159,7 +159,7 @@ def _analysis_validator(content: str) -> bool:
             if not isinstance(justification, str) or not justification.strip():
                 return False
         return True
-    except (json.JSONDecodeError, AttributeError):
+    except json.JSONDecodeError, AttributeError:
         return False
 
 
@@ -838,7 +838,7 @@ def _ensure_required_scores(parsed: DocumentAnalysis) -> DocumentAnalysis:
     cleaned: dict[str, DocumentAnalysisScores] = {}
     for score_name, score_obj in parsed.scores.items():
         justification = (score_obj.justification or "").strip()
-        if score_obj.grade and justification:
+        if justification:
             cleaned[score_name] = score_obj
 
     parsed.scores = cleaned

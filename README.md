@@ -52,8 +52,8 @@ Machine-readable summaries: `https://clausea.co/api/products/{slug}/summary.txt`
 
 ### Prerequisites
 
-- **Python 3.11+** with [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- **Node.js 18+** with [bun](https://bun.sh/)
+- **Python 3.15+** with [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- **Node.js 26+** with [bun](https://bun.sh/)
 - **MongoDB** (local or Atlas)
 - API keys as needed: Openrouter, Clerk, Pinecone (see env examples)
 

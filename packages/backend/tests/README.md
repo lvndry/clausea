@@ -95,6 +95,7 @@ Common fixtures available in `conftest.py`:
 import pytest
 from unittest.mock import AsyncMock, patch
 
+
 class TestMyService:
     """Test cases for MyService."""
 
@@ -106,7 +107,7 @@ class TestMyService:
     def test_service_initialization(self, service):
         """Test service initialization."""
         assert service is not None
-        assert hasattr(service, 'required_method')
+        assert hasattr(service, "required_method")
 
     @pytest.mark.asyncio
     async def test_async_method(self, service):

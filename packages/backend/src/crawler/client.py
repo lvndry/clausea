@@ -1924,7 +1924,7 @@ class ClauseaCrawler:
                 success=False,
                 error_message=f"HTTP {e.status}: {e.message}",
             )
-        except (aiohttp.ClientError, TimeoutError):
+        except aiohttp.ClientError, TimeoutError:
             raise
         except Exception as e:
             logger.error(f"Unexpected error fetching {url}: {e}", exc_info=True)

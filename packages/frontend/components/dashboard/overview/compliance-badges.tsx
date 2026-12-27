@@ -36,10 +36,7 @@ function complianceScoreToGrade(score: number): Grade {
 }
 
 export type ComplianceStatus =
-  | "Compliant"
-  | "Partially Compliant"
-  | "Non-Compliant"
-  | "Unknown";
+  "Compliant" | "Partially Compliant" | "Non-Compliant" | "Unknown";
 
 interface ComplianceBadgesProps {
   compliance?: Record<string, ComplianceBreakdown> | null;

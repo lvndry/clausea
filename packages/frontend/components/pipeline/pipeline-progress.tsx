@@ -282,74 +282,67 @@ export function PipelineProgress({
     return 3_000;
   }, []);
 
-  const pollJob = useCallback(async () => {
-    if (
-      typeof document !== "undefined" &&
-      document.visibilityState === "hidden"
-    ) {
-      // Pause polling in background tabs.
-      return;
-    }
-    if (inFlightRef.current) return;
-
-    try {
-      inFlightRef.current = true;
-
-      if (!startedAtRef.current) startedAtRef.current = Date.now();
-
-      abortRef.current?.abort();
-      const controller = new AbortController();
-      abortRef.current = controller;
-
-      const res = await fetch(`/api/pipeline/jobs/${jobId}`, {
-        signal: controller.signal,
-        cache: "no-store",
-      });
-      if (!res.ok) {
-        throw new Error("Failed to fetch job status");
-      }
-      const data: PipelineJobData = await res.json();
-      setJob(data);
-
-      if (TERMINAL_STATUSES.includes(data.status)) {
-        clearScheduledPoll();
-        if (data.status === "completed" && onComplete) {
-          onComplete(data.product_slug);
-        }
-        if (data.status === "thin_evidence" && onThinEvidence) {
-          onThinEvidence(data);
-        }
-        return;
-      }
-
-      clearScheduledPoll();
-      timeoutRef.current = setTimeout(() => {
-        void pollJob();
-      }, computePollDelayMs());
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
-        return;
-      }
-      console.error("Error polling pipeline job:", err);
-      setError(err instanceof Error ? err.message : "Failed to check status");
-      clearScheduledPoll();
-      timeoutRef.current = setTimeout(() => {
-        void pollJob();
-      }, 10_000);
-    } finally {
-      inFlightRef.current = false;
-    }
-  }, [
-    jobId,
-    onComplete,
-    onThinEvidence,
-    clearScheduledPoll,
-    computePollDelayMs,
-  ]);
-
   useEffect(() => {
     startedAtRef.current = null;
-    setError(null);
+
+    async function pollJob() {
+      if (
+        typeof document !== "undefined" &&
+        document.visibilityState === "hidden"
+      ) {
+        // Pause polling in background tabs.
+        return;
+      }
+      if (inFlightRef.current) return;
+
+      try {
+        inFlightRef.current = true;
+
+        if (!startedAtRef.current) startedAtRef.current = Date.now();
+
+        abortRef.current?.abort();
+        const controller = new AbortController();
+        abortRef.current = controller;
+
+        const res = await fetch(`/api/pipeline/jobs/${jobId}`, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!res.ok) {
+          throw new Error("Failed to fetch job status");
+        }
+        const data: PipelineJobData = await res.json();
+        setJob(data);
+
+        if (TERMINAL_STATUSES.includes(data.status)) {
+          clearScheduledPoll();
+          if (data.status === "completed" && onComplete) {
+            onComplete(data.product_slug);
+          }
+          if (data.status === "thin_evidence" && onThinEvidence) {
+            onThinEvidence(data);
+          }
+          return;
+        }
+
+        clearScheduledPoll();
+        timeoutRef.current = setTimeout(() => {
+          void pollJob();
+        }, computePollDelayMs());
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        console.error("Error polling pipeline job:", err);
+        setError(err instanceof Error ? err.message : "Failed to check status");
+        clearScheduledPoll();
+        timeoutRef.current = setTimeout(() => {
+          void pollJob();
+        }, 10_000);
+      } finally {
+        inFlightRef.current = false;
+      }
+    }
 
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible") {
@@ -368,7 +361,13 @@ export function PipelineProgress({
       clearScheduledPoll();
       abortRef.current?.abort();
     };
-  }, [clearScheduledPoll, pollJob]);
+  }, [
+    jobId,
+    onComplete,
+    onThinEvidence,
+    clearScheduledPoll,
+    computePollDelayMs,
+  ]);
 
   if (error && !job) {
     return (
