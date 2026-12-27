@@ -1,0 +1,14 @@
+{
+  "name": "clausea",
+  "version": "0.1.0",
+  "description": "Inventory the vendors a codebase uses and review their privacy policies, terms and DPAs with cited evidence.",
+  "author": {
+    "name": "Clausea",
+    "email": "contact@clausea.co"
+  },
+  "homepage": "https://clausea.co",
+  "repository": "https://github.com/lvndry/clausea",
+  "privacyPolicyUrl": "https://clausea.co/privacy",
+  "license": "AGPL-3.0",
+  "keywords": ["privacy", "soc2", "vendor-management", "sub-processors", "compliance"]
+}

@@ -31,19 +31,17 @@ from src.models.pipeline_job import PipelineErrorCode
 from src.models.product import Product
 from src.models.topic_report import ProductTopicReport
 from src.models.user import UserTier
-from src.repositories.document_repository import DocumentRepository
 from src.repositories.product_intelligence_repository import ProductIntelligenceRepository
 from src.services.document_service import DocumentService
 from src.services.extraction_service import extract_document_facts
 from src.services.product_service import ProductService
-from src.services.rollup_hydration import rollup_to_hydrated
 from src.services.service_factory import (
     create_indexation_notification_service,
     create_product_service,
     create_services,
 )
 from src.services.thin_evidence_gate import ThinEvidenceSkipped
-from src.services.topic_report_service import build_product_topic_report
+from src.services.topic_report_loader import load_product_topic_report
 
 logger = get_logger(__name__)
 
@@ -194,13 +192,8 @@ async def get_product_topics(
     if not product:
         raise HTTPException(status_code=HTTP_404_NOT_FOUND, detail="Product not found")
 
-    intel_repo = ProductIntelligenceRepository()
-    cached_report = await intel_repo.get_topic_report_cached(db, product.id)
-    if cached_report is not None:
-        return cached_report
-
-    intelligence = await intel_repo.get_rollup_for_topics(db, product.id)
-    if not intelligence or not intelligence.rollup:
+    report = await load_product_topic_report(db, product, service)
+    if report is None:
         raise HTTPException(
             status_code=HTTP_425_TOO_EARLY,
             detail={
@@ -209,33 +202,6 @@ async def get_product_topics(
                 "product_slug": slug,
             },
         )
-
-    doc_repo = DocumentRepository()
-    referenced_ids = {
-        doc_id for item in intelligence.rollup.items for doc_id in item.document_ids
-    } | {doc_id for conflict in intelligence.rollup.conflicts for doc_id in conflict.document_ids}
-    documents_for_hydration = await doc_repo.find_by_ids_with_extraction(
-        db, product.id, sorted(referenced_ids)
-    )
-    hydrated_rollup = rollup_to_hydrated(
-        product_id=product.id,
-        product_slug=slug,
-        rollup=intelligence.rollup,
-        documents=documents_for_hydration,
-    )
-
-    documents = await service.get_product_documents(db, slug)
-    report = build_product_topic_report(
-        product_slug=slug,
-        rollup=hydrated_rollup,
-        documents=documents,
-    )
-
-    try:
-        await ProductIntelligenceRepository().store_topic_report(db, product.id, report)
-    except Exception as exc:
-        logger.warning("Failed to store cached topic report for %s: %s", product.id, exc)
-
     return report
 
 
