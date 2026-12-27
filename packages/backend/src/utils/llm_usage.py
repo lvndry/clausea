@@ -446,7 +446,7 @@ def _get_usage_value(usage_obj: Any, keys: list[str]) -> int:
 
         try:
             return int(float(value))
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             continue
 
     return 0
@@ -547,7 +547,7 @@ def track_usage(
                 if cost is not None:
                     try:
                         cost = float(cost)
-                    except (TypeError, ValueError):
+                    except TypeError, ValueError:
                         cost = None
 
                 # Try to extract TTFT from various possible locations
@@ -555,7 +555,7 @@ def track_usage(
                 if ttft is not None:
                     try:
                         ttft = float(ttft)
-                    except (TypeError, ValueError):
+                    except TypeError, ValueError:
                         ttft = None
 
             # Also check response metadata/attributes for timing info
@@ -566,7 +566,7 @@ def track_usage(
                     try:
                         # For non-streaming, TTFT is approximately the response time
                         ttft = float(response_ms) / 1000.0
-                    except (TypeError, ValueError):
+                    except TypeError, ValueError:
                         pass
         except Exception:
             # Cost and timing extraction is optional, don't fail if it's not available

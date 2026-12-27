@@ -503,7 +503,7 @@ def _railway_logs_tail(limit: int = 150) -> str:
             check=False,
         )
         return proc.stdout + proc.stderr
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError, subprocess.TimeoutExpired:
         return ""
 
 
@@ -559,7 +559,7 @@ def _load_state() -> dict[str, Any]:
                     "meta": raw.get("meta") if isinstance(raw.get("meta"), dict) else {},
                 }
             return {"jobs": raw, "meta": {}}
-    except (OSError, json.JSONDecodeError):
+    except OSError, json.JSONDecodeError:
         pass
     return {"jobs": {}, "meta": {}}
 

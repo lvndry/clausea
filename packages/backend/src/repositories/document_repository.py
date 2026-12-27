@@ -78,7 +78,7 @@ def _normalize_document_record(document: dict[str, Any]) -> dict[str, Any]:
                 parsed = json.loads(summary)
                 if isinstance(parsed, dict) and "summary" in parsed:
                     analysis["summary"] = str(parsed["summary"]).strip()
-            except (json.JSONDecodeError, TypeError):
+            except json.JSONDecodeError, TypeError:
                 # If parsing fails or the string was truncated, we'll leave it
                 # as is. The frontend will render whatever string is present.
                 pass

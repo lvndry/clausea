@@ -62,7 +62,7 @@ def _extraction_validator(cluster_name: str):
     def validate(content: str) -> bool:
         try:
             data = json.loads(content)
-        except (json.JSONDecodeError, ValueError):
+        except json.JSONDecodeError, ValueError:
             return False
         if not isinstance(data, dict):
             return False

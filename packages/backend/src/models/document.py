@@ -51,7 +51,7 @@ class DocumentAnalysisScores(BaseModel):
             try:
                 data = dict(data)
                 data["grade"] = score_to_grade(int(data["score"]))
-            except (TypeError, ValueError):
+            except TypeError, ValueError:
                 pass
         elif isinstance(data.get("grade"), str):
             data = dict(data)
@@ -79,7 +79,7 @@ class EvidenceSpan(BaseModel):
     verified: bool = True
 
     @model_validator(mode="after")
-    def _verified_requires_offsets(self) -> "EvidenceSpan":
+    def _verified_requires_offsets(self) -> EvidenceSpan:
         # Without character offsets the quote can't be located in the source text,
         # so it can't be highlighted — and isn't verified.
         if self.start_char is None or self.end_char is None:
@@ -440,7 +440,7 @@ class TopicStanceBreakdown(BaseModel):
     evidence_count: int | None = None
     document_count: int | None = None
     headline_claim: str | None = None
-    supporting_citations: list["TopicSupportCitation"] = Field(default_factory=list)
+    supporting_citations: list[TopicSupportCitation] = Field(default_factory=list)
     conflict_note: str | None = None
     why_it_matters: str | None = None
     recommended_action: str | None = None
@@ -513,9 +513,9 @@ class DocumentAnalysis(BaseModel):
     # Deep analysis fields — always populated (deep is the default, no separate step).
     # String annotations because CriticalClause / DocumentSection / DocumentRiskBreakdown
     # are defined later in this module.
-    critical_clauses: "list[CriticalClause] | None" = None
-    document_risk_breakdown: "DocumentRiskBreakdown | None" = None
-    key_sections: "list[DocumentSection] | None" = None
+    critical_clauses: list[CriticalClause] | None = None
+    document_risk_breakdown: DocumentRiskBreakdown | None = None
+    key_sections: list[DocumentSection] | None = None
 
     # Analysis completeness metadata.
     analysis_completeness: Literal["full", "partial"] = "full"
@@ -534,7 +534,7 @@ class DocumentAnalysis(BaseModel):
             parsed = json.loads(result)
             if isinstance(parsed, dict) and "summary" in parsed:
                 return str(parsed["summary"])
-        except (json.JSONDecodeError, TypeError):
+        except json.JSONDecodeError, TypeError:
             # Not valid JSON or not a dict, continue with original string
             pass
 
@@ -550,7 +550,7 @@ class DocumentAnalysis(BaseModel):
             if val is not None:
                 try:
                     cleaned[str(k)] = int(val)
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     pass
         return cleaned if cleaned else None
 
@@ -568,7 +568,7 @@ class MetaSummaryScore(BaseModel):
             try:
                 data = dict(data)
                 data["grade"] = score_to_grade(int(data["score"]))
-            except (TypeError, ValueError):
+            except TypeError, ValueError:
                 pass
         elif isinstance(data.get("grade"), str):
             data = dict(data)
@@ -682,7 +682,7 @@ class MetaSummary(BaseModel):
             if val is not None:
                 try:
                     cleaned[str(k)] = int(val)
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     pass
         return cleaned if cleaned else None
 
@@ -930,7 +930,7 @@ class ConsumerExplainer(BaseModel):
     def _coerce_count(cls, value: Any) -> int:
         try:
             return max(0, int(value))
-        except (ValueError, TypeError):
+        except ValueError, TypeError:
             return 0
 
     @field_validator("good_to_know", mode="before")
@@ -1118,7 +1118,7 @@ class ProductOverview(BaseModel):
             if val is not None:
                 try:
                     cleaned[str(k)] = int(val)
-                except (ValueError, TypeError):
+                except ValueError, TypeError:
                     pass
         return cleaned if cleaned else None
 
@@ -1154,12 +1154,12 @@ class DocumentSummary(BaseModel):
     keypoints_with_evidence: list[KeypointWithEvidence] | None = Field(
         default=None, description="Optional evidence citations."
     )
-    critical_clauses: "list[CriticalClause] | None" = None
-    document_risk_breakdown: "DocumentRiskBreakdown | None" = None
-    key_sections: "list[DocumentSection] | None" = None
+    critical_clauses: list[CriticalClause] | None = None
+    document_risk_breakdown: DocumentRiskBreakdown | None = None
+    key_sections: list[DocumentSection] | None = None
 
     @classmethod
-    def from_document(cls, doc: "Document") -> "DocumentSummary":
+    def from_document(cls, doc: Document) -> DocumentSummary:
         """Factory method to create a DocumentSummary from a Document model."""
         # Only extract the fields that DocumentSummary needs from Document
         summary_data = doc.model_dump()
@@ -1686,7 +1686,7 @@ class Document(BaseModel):
     analysis_error: str | None = None
 
     @model_validator(mode="after")
-    def _ensure_product_membership(self) -> "Document":
+    def _ensure_product_membership(self) -> Document:
         linked: list[str] = []
         for candidate in [self.product_id, *self.product_ids]:
             if not isinstance(candidate, str):

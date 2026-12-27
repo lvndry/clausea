@@ -46,7 +46,7 @@ _LoopKey = asyncio.AbstractEventLoop | None
 _global_browser_semaphores: dict[_LoopKey, asyncio.Semaphore] = {}
 _shared_browser_locks: dict[_LoopKey, asyncio.Lock] = {}
 _shared_browser_instances: dict[_LoopKey, AsyncCamoufox] = {}
-_shared_browser_contexts: dict[_LoopKey, "Browser | BrowserContext"] = {}
+_shared_browser_contexts: dict[_LoopKey, Browser | BrowserContext] = {}
 
 
 def _running_loop() -> _LoopKey:

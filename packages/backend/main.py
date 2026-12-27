@@ -64,7 +64,7 @@ async def _initialize_database() -> None:
         _startup_complete.set()
 
 
-async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     """Manage application lifecycle events."""
     global _startup_task, _startup_failed
     _startup_failed = False

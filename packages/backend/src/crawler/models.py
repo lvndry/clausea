@@ -37,7 +37,7 @@ class StaticFetchResult:
     cached: bool = False
     resolved_url: str | None = None
 
-    def to_failed_crawl_result(self) -> "CrawlResult":
+    def to_failed_crawl_result(self) -> CrawlResult:
         return CrawlResult(
             url=self.url,
             title="",

@@ -6,7 +6,7 @@ The Clausea backend includes a Streamlit dashboard for database management, data
 
 Before running the Streamlit dashboard, ensure you have:
 
-- **Python 3.11+** with [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- **Python 3.15+** with [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - **MongoDB** running (local or cloud)
 - **Clausea backend** running (for API integration)
 - **Environment variables** configured
