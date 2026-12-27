@@ -31,7 +31,7 @@ Clausea transforms complex policy documents into actionable insights using advan
 
 ## 📋 Prerequisites
 
-- **Python 3.15+**
+- **Python 3.14**
 - **uv** - Fast Python package manager
 - **MongoDB** - Document storage
 - **Pinecone** - Vector database for embeddings
