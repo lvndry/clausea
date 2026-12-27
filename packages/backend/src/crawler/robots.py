@@ -179,7 +179,7 @@ class RobotsTxtChecker:
             return None
         try:
             return max(0.0, float(delay))
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return None
 
     def _check_url_allowed(self, url: str, robots_rules: dict[str, Any]) -> tuple[bool, str]:

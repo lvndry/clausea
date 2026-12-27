@@ -236,7 +236,7 @@ def _retry_after_seconds(exc: Exception) -> float | None:
         headers = getattr(getattr(exc, "response", None), "headers", None) or {}
         value = headers.get("retry-after") or headers.get("Retry-After")
         return float(value) if value is not None else None
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 

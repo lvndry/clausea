@@ -159,7 +159,7 @@ def _analysis_validator(content: str) -> bool:
             if not isinstance(justification, str) or not justification.strip():
                 return False
         return True
-    except (json.JSONDecodeError, AttributeError):
+    except json.JSONDecodeError, AttributeError:
         return False
 
 

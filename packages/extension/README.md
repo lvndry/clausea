@@ -4,7 +4,7 @@ Browser extension for **Clausea – Privacy Policy Analyzer**. Analyze privacy p
 
 ## Prerequisites
 
-- **Node.js** 18+ (or **Bun**)
+- **Node.js** 26+ (or **Bun**)
 - Package manager: `npm`, `yarn`, `pnpm`, or `bun`
 
 ## Setup

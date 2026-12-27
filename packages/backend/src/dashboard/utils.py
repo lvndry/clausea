@@ -4,7 +4,7 @@ import os
 import warnings
 from collections.abc import Coroutine, Generator
 from contextlib import contextmanager
-from typing import Any, TypeVar
+from typing import Any
 
 import httpx
 import streamlit as st
@@ -13,11 +13,9 @@ from src.core.logging import get_logger
 
 logger = get_logger(__name__)
 
-T = TypeVar("T")
-
 
 @contextmanager
-def suppress_streamlit_warnings() -> Generator[None, None, None]:
+def suppress_streamlit_warnings() -> Generator[None]:
     """Context manager to suppress Streamlit ScriptRunContext warnings in worker threads."""
     warnings.filterwarnings("ignore", message="missing ScriptRunContext")
     try:
@@ -27,7 +25,7 @@ def suppress_streamlit_warnings() -> Generator[None, None, None]:
         warnings.filterwarnings("default", message="missing ScriptRunContext")
 
 
-def run_async(coro: Coroutine[None, None, T], timeout: int | None = 30) -> T | None:
+def run_async[T](coro: Coroutine[None, None, T], timeout: int | None = 30) -> T | None:
     """Run async function in a completely isolated thread with its own event loop.
 
     This is a simple, robust implementation that ensures the event loop stays
@@ -101,7 +99,7 @@ def run_async(coro: Coroutine[None, None, T], timeout: int | None = 30) -> T | N
             return None
 
 
-def run_async_with_retry(coro: Coroutine[None, None, T], max_retries: int = 3) -> T | None:
+def run_async_with_retry[T](coro: Coroutine[None, None, T], max_retries: int = 3) -> T | None:
     """Run async function with retry logic for better reliability
 
     Args:

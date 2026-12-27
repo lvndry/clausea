@@ -130,7 +130,7 @@ def is_hard_crawl_error(error_type: str, status_code: int, error_message: str | 
     return False
 
 
-def classify_crawl_error(error_message: str | None, status_code: int) -> "CrawlErrorType":
+def classify_crawl_error(error_message: str | None, status_code: int) -> CrawlErrorType:
     """Derive a categorical error type from the error message and status code."""
     if not error_message:
         return "unknown"
