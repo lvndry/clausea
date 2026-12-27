@@ -15,6 +15,7 @@ from src.core.database import close_motor_client, db_session
 from src.core.db_indexes import ensure_active_job_unique_index, ensure_all_indexes
 from src.core.logging import setup_logging
 from src.core.middleware import AuthMiddleware
+from src.mcp_server.endpoint import McpEndpointMiddleware, run_mcp_server
 from src.repositories.pipeline_repository import PipelineRepository, StaleReapContext
 from src.routes import (
     contact,
@@ -72,7 +73,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     _startup_task = asyncio.create_task(_initialize_database())
 
     # Yield immediately so Railway liveness probes (/health) succeed while DB warms up.
-    yield
+    async with run_mcp_server(app):
+        yield
 
     if _startup_task is not None:
         _startup_task.cancel()
@@ -107,6 +109,7 @@ app.add_middleware(
     allow_credentials=config.cors.credentials,
 )
 app.add_middleware(AuthMiddleware)  # type: ignore
+app.add_middleware(McpEndpointMiddleware)
 
 
 @app.get("/health")

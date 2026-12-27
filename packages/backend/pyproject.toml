@@ -36,6 +36,8 @@ dependencies = [
     "watchdog>=7.1.1",
     "tldextract>=5.4.0",
     "trafilatura>=2.4.0",
+    "mcp>=2.4.1",
+    "limits>=5.8.0",
 ]
 
 [build-system]

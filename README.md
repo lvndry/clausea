@@ -40,6 +40,7 @@ Machine-readable summaries: `https://clausea.co/api/products/{slug}/summary.txt`
 | **Source documents**        | Linked, cited policy pages behind every finding                                |
 | **Browser extension**       | Analyze policies from the toolbar ([`packages/extension`](packages/extension)) |
 | **Developer API**           | FastAPI backend with OpenAPI docs at `/docs`                                   |
+| **Claude Code and MCP**     | Vendor inventory from your codebase ([`packages/claude-plugin`](packages/claude-plugin)) |
 
 ## Who it's for
 

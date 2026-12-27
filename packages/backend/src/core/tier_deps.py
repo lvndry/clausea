@@ -74,7 +74,7 @@ async def _resolve_request_user_id(request: Request) -> str | None:
     return None
 
 
-def _get_client_ip(request: Request) -> str:
+def get_client_ip(request: Request) -> str:
     if x_forwarded_for := request.headers.get("x-forwarded-for"):
         return x_forwarded_for.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
@@ -138,7 +138,7 @@ async def check_usage_limit(
             return
 
         preview_token = request.headers.get("X-Preview-Token", "").strip() or None
-        client_ip = _get_client_ip(request)
+        client_ip = get_client_ip(request)
         try:
             allowed, _ = await _preview_usage_svc.check_and_increment(
                 db,

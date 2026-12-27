@@ -62,11 +62,11 @@ async def test_get_product_topics_425_when_rollup_missing() -> None:
 
     with (
         patch(
-            "src.routes.products.ProductIntelligenceRepository.get_topic_report_cached",
+            "src.services.topic_report_loader.ProductIntelligenceRepository.get_topic_report_cached",
             AsyncMock(return_value=None),
         ),
         patch(
-            "src.routes.products.ProductIntelligenceRepository.get_rollup_for_topics",
+            "src.services.topic_report_loader.ProductIntelligenceRepository.get_rollup_for_topics",
             AsyncMock(return_value=None),
         ),
     ):
@@ -128,15 +128,15 @@ async def test_get_product_topics_returns_topic_report() -> None:
 
     with (
         patch(
-            "src.routes.products.ProductIntelligenceRepository.get_topic_report_cached",
+            "src.services.topic_report_loader.ProductIntelligenceRepository.get_topic_report_cached",
             AsyncMock(return_value=None),
         ),
         patch(
-            "src.routes.products.ProductIntelligenceRepository.get_rollup_for_topics",
+            "src.services.topic_report_loader.ProductIntelligenceRepository.get_rollup_for_topics",
             AsyncMock(return_value=_intelligence()),
         ),
         patch(
-            "src.routes.products.DocumentRepository.find_by_ids_with_extraction",
+            "src.services.topic_report_loader.DocumentRepository.find_by_ids_with_extraction",
             AsyncMock(return_value=[doc]),
         ),
     ):

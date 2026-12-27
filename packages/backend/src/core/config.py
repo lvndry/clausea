@@ -130,6 +130,7 @@ class ApiConfig:
 
     def __init__(self) -> None:
         self.rate_limit_default: str = os.getenv("API_RATE_LIMIT", "120/minute")
+        self.mcp_rate_limit: str = os.getenv("MCP_RATE_LIMIT", "60/minute")
 
 
 class TrackingConfig:

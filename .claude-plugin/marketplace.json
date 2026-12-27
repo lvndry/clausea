@@ -1,0 +1,17 @@
+{
+  "name": "clausea",
+  "description": "Vendor policy intelligence for Claude Code",
+  "owner": {
+    "name": "Clausea",
+    "email": "contact@clausea.co"
+  },
+  "plugins": [
+    {
+      "name": "clausea",
+      "description": "Inventory the vendors a codebase uses and review their privacy policies, terms and DPAs with cited evidence.",
+      "source": "./packages/claude-plugin",
+      "category": "security",
+      "homepage": "https://clausea.co"
+    }
+  ]
+}

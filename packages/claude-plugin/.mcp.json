@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clausea": {
+      "type": "http",
+      "url": "${CLAUSEA_MCP_URL:-https://api.clausea.co/mcp}"
+    }
+  }
+}
