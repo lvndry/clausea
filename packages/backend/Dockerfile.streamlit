@@ -1,7 +1,7 @@
 # ── Stage 1: builder ─────────────────────────────────────────────────────────
 # Installs build-time tools, compiles Python dependencies, and fetches the
 # Camoufox Firefox binary. Nothing from this stage leaks into the final image.
-FROM python:3.15-slim AS builder
+FROM python:3.14-slim AS builder
 
 ENV VENV_PATH="/opt/venv"
 ENV PATH="$VENV_PATH/bin:$PATH"
@@ -33,7 +33,7 @@ RUN /opt/venv/bin/camoufox fetch
 # ── Stage 2: runtime ─────────────────────────────────────────────────────────
 # Clean image containing only the venv, the Camoufox binary, runtime system
 # libraries, and application code. Build tools (gcc, libffi-dev, uv) are absent.
-FROM python:3.15-slim
+FROM python:3.14-slim
 
 ENV VENV_PATH="/opt/venv"
 ENV PATH="$VENV_PATH/bin:$PATH"
